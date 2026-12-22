@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Upload via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -20,3 +22,12 @@ jobs:
             **/.git*
             **/.git*/**
             README.md
+
+      # Upload ke baad: badle hue live posts IndexNow ko bhejo (Bing, Yandex etc.)
+      - name: Notify IndexNow
+        if: ${{ github.event.before != '' && github.event.before != '0000000000000000000000000000000000000000' }}
+        continue-on-error: true
+        run: |
+          CHANGED=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- content/posts/ | tr '\n' ' ')
+          echo "Changed posts: $CHANGED"
+          if [ -n "$CHANGED" ]; then python3 scripts/indexnow.py --changed $CHANGED; else echo "No post changes."; fi
