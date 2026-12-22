@@ -72,6 +72,15 @@ collections:
         format: "YYYY-MM-DDTHH:mm:ssZ"
         picker_utc: false
         hint: "Scheduled ke liye future date + time daalo (IST). Published ke liye aaj ki date."
+      - label: "Last Updated Date"
+        name: updated
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+        picker_utc: false
+        required: false
+        hint: "Post mein bada badlav karne par aaj ki date daalo. Ye post par 'Updated' ke roop mein dikhegi. Khali chhodo agar update nahi kiya."
       - { label: "Featured Image", name: image, widget: image, choose_url: false }
       - { label: "Meta Description (150-160 chars)", name: description, widget: text }
       - { label: "Keywords (comma se alag)", name: keywords, widget: text, required: false }

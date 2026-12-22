@@ -81,7 +81,11 @@ $imgUrl = img_url($post['image']);
                     <h1 class="article-title"><?php echo h($post['title']); ?></h1>
                     <div class="article-meta">
                         <div class="meta-item"><i class="far fa-calendar"></i>
-                            <span><?php echo date("F d, Y", strtotime($post['date'])); ?></span></div>
+                            <span>Published <time datetime="<?php echo date('Y-m-d', strtotime($post['date'])); ?>"><?php echo date("F d, Y", strtotime($post['date'])); ?></time></span></div>
+                        <?php if ($updTs = updated_ts($post)): ?>
+                        <div class="meta-item"><i class="fas fa-sync-alt"></i>
+                            <span>Updated <time datetime="<?php echo date('Y-m-d', $updTs); ?>"><?php echo date("F d, Y", $updTs); ?></time></span></div>
+                        <?php endif; ?>
                         <div class="meta-item"><i class="far fa-clock"></i>
                             <span><?php echo $readMin; ?> min read</span></div>
                     </div>

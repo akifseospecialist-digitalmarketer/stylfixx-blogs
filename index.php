@@ -93,6 +93,7 @@ $blogs = load_posts();   // content/posts/*.json se, newest first
                             <div class="card-date">
                                 <i class="far fa-calendar"></i>
                                 <?php echo date("d M Y", strtotime($b['date'])); ?>
+                                <?php if ($u = updated_ts($b)): ?><span class="card-updated"> · Updated <?php echo date("d M Y", $u); ?></span><?php endif; ?>
                             </div>
                             <h3 class="card-title">
                                 <a href="/blog/<?php echo h($b['slug']); ?>"><?php echo h($b['title']); ?></a>

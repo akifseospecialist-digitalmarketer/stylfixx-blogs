@@ -39,6 +39,13 @@ function is_live(array $post) {
     }
 }
 
+// Last-updated timestamp: 'updated' field agar publish date ke baad ka hai, warna null.
+function updated_ts(array $post) {
+    $pub = strtotime($post['date'] ?? '');
+    $upd = !empty($post['updated']) ? strtotime($post['updated']) : false;
+    return ($upd && $pub && date('Y-m-d', $upd) > date('Y-m-d', $pub)) ? $upd : null;
+}
+
 // Sab live posts (newest first). Draft aur future-scheduled posts site par nahi dikhte.
 function load_posts() {
     $posts = [];
@@ -94,7 +101,7 @@ function schema_json($post) {
         '@context' => 'https://schema.org', '@type' => 'Article',
         'headline' => $post['title'], 'description' => $post['description'],
         'datePublished' => date('c', strtotime($post['date'])),
-        'dateModified' => date('c', strtotime($post['date'])),
+        'dateModified' => date('c', updated_ts($post) ?: strtotime($post['date'])),
         'author' => ['@type' => 'Organization', 'name' => 'Stylfixx'],
         'publisher' => ['@type' => 'Organization', 'name' => 'Stylfixx',
             'logo' => ['@type' => 'ImageObject', 'url' => SITE_URL . '/images/logo.png']],
